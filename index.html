@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d2b">
+  <title>ZERVA TRADING COMPANY</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-button" id="menuButton" aria-label="Abrir menú">☰</button>
+    <a class="brand" href="#" id="homeLink">ZERVA <span>TRADING COMPANY</span></a>
+    <div class="top-actions">
+      <button class="quiet-button" id="loginOpen">Acceso del creador</button>
+      <button class="quiet-button hidden" id="logoutButton">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>Menú ZERVA</strong>
+      <button class="icon-button" id="closeMenu" aria-label="Cerrar menú">×</button>
+    </div>
+    <nav>
+      <button data-view="home">Inicio</button>
+      <button data-view="settings">Configuración</button>
+      <button data-view="manual">Manual</button>
+      <button data-view="storage">Almacenamiento</button>
+      <button data-view="help">Ayuda</button>
+    </nav>
+    <p class="drawer-note">El panel de administración solo aparece al iniciar sesión como creador.</p>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main>
+    <section id="homeView" class="view">
+      <section class="hero" id="hero">
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow">AGRICULTURA · COMERCIO · EXPORTACIÓN</p>
+          <h1>ZERVA TRADING COMPANY</h1>
+          <p class="hero-copy" id="heroText">Comercialización y exportación de aguacate.</p>
+          <a class="primary-link" href="#contenido">Conocer más</a>
+        </div>
+      </section>
+      <section class="content-section" id="contenido">
+        <div class="section-heading">
+          <p class="eyebrow">ZERVA</p>
+          <h2 id="welcomeTitle">Calidad que conecta mercados</h2>
+          <p id="welcomeText">Conoce nuestra empresa y nuestra actividad comercial.</p>
+        </div>
+        <div id="publicPages" class="page-grid"></div>
+      </section>
+    </section>
+
+    <section id="settingsView" class="view hidden">
+      <div class="page-heading"><p class="eyebrow">PANEL DEL CREADOR</p><h1>Configuración</h1><p>Personaliza el contenido y la apariencia del sitio.</p></div>
+      <div class="admin-card">
+        <h2>Información principal</h2>
+        <label>Título de bienvenida<input id="settingTitle" maxlength="100" placeholder="Calidad que conecta mercados"></label>
+        <label>Texto de bienvenida<textarea id="settingWelcome" rows="3" maxlength="350"></textarea></label>
+        <label>Texto principal de portada<textarea id="settingHero" rows="2" maxlength="220"></textarea></label>
+        <div class="two-columns">
+          <label>Correo electrónico<input id="settingEmail" type="email" placeholder="contacto@tudominio.com"></label>
+          <label>Contactas a<input id="settingContactTo" maxlength="90" placeholder="Nombre o departamento"></label>
+        </div>
+        <label>Contactos<input id="settingContacts" maxlength="150" placeholder="Teléfono u otro medio de contacto"></label>
+        <label>Imagen de fondo de portada<input id="backgroundFile" type="file" accept="image/*"></label>
+        <button class="primary-button" id="saveSettings">Guardar configuración</button>
+      </div>
+      <div class="admin-card">
+        <h2>Administrar páginas</h2>
+        <p class="muted">Crea páginas para publicar información. Los visitantes solo podrán consultarlas.</p>
+        <label>Nombre de la página<input id="pageTitle" maxlength="70" placeholder="Ej. Nuestra empresa"></label>
+        <label>Contenido<textarea id="pageBody" rows="5" maxlength="5000" placeholder="Escribe aquí la información de la página..."></textarea></label>
+        <label>Fotografía de la página (opcional)<input id="pageImage" type="file" accept="image/*"></label>
+        <div class="button-row">
+          <button class="primary-button" id="publishPage">Publicar página</button>
+          <button class="secondary-button hidden" id="cancelEdit">Cancelar edición</button>
+        </div>
+        <div id="adminPages" class="admin-list"></div>
+      </div>
+    </section>
+
+    <section id="manualView" class="view hidden">
+      <div class="page-heading"><p class="eyebrow">ESPACIO PERSONAL</p><h1>Manual</h1><p>Esta sección queda preparada para que tú escribas tu propio manual desde el panel del creador.</p></div>
+      <div class="admin-card">
+        <div class="manual-empty" id="manualPublicText">El manual estará disponible aquí cuando el creador agregue su contenido.</div>
+        <label class="owner-only hidden">Escribe tu manual<textarea id="manualEditor" rows="12" maxlength="8000" placeholder="Escribe aquí tus instrucciones, procesos o notas..."></textarea></label>
+        <button class="primary-button owner-only hidden" id="saveManual">Guardar manual</button>
+      </div>
+    </section>
+
+    <section id="storageView" class="view hidden">
+      <div class="page-heading"><p class="eyebrow">ARCHIVOS DEL SITIO</p><h1>Almacenamiento</h1><p>Las fotografías que subas se guardarán en el almacenamiento conectado a tu sitio.</p></div>
+      <div class="admin-card">
+        <p id="storageMessage" class="muted">Inicia sesión como creador para consultar y administrar los archivos.</p>
+        <div id="mediaGallery" class="media-grid"></div>
+      </div>
+    </section>
+
+    <section id="helpView" class="view hidden">
+      <div class="page-heading"><p class="eyebrow">CENTRO DE AYUDA</p><h1>Ayuda</h1><p>Guía rápida para administrar tu sitio.</p></div>
+      <div class="admin-card help-list">
+        <h2>¿Cómo agrego fotografías?</h2><p>Entra a Configuración, selecciona una imagen en el apartado correspondiente y guarda los cambios.</p>
+        <h2>¿Cómo creo una página?</h2><p>En Configuración, escribe el título y el contenido, agrega una foto si lo deseas y pulsa “Publicar página”.</p>
+        <h2>¿Quién puede administrar?</h2><p>Solo la cuenta del creador autorizada en Firebase. Los visitantes no tienen acceso al panel.</p>
+        <h2>¿Dónde se guardan los cambios?</h2><p>En la base de datos y el almacenamiento de Firebase que conectarás siguiendo el archivo LEEME.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">ZERVA <span>TRADING COMPANY</span></div>
+    <div class="footer-contact">
+      <p><strong>Correo electrónico:</strong> <span id="footerEmail">Agrega tu correo desde Configuración</span></p>
+      <p><strong>Contactas a:</strong> <span id="footerContactTo">Agrega el contacto desde Configuración</span></p>
+      <p><strong>Contactos:</strong> <span id="footerContacts">Agrega tus datos de contacto desde Configuración</span></p>
+    </div>
+    <form id="visitorMessageForm" class="visitor-message">
+      <label for="visitorMessage">Mensaje breve (máximo 30 palabras)</label>
+      <textarea id="visitorMessage" rows="2" maxlength="240" placeholder="Escribe un mensaje breve..."></textarea>
+      <div class="message-bottom"><small id="wordCount">0 / 30 palabras</small><button type="submit" class="secondary-button">Preparar correo</button></div>
+    </form>
+    <p class="copyright">© <span id="year"></span> ZERVA TRADING COMPANY. Todos los derechos reservados.</p>
+  </footer>
+
+  <div class="modal hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-card">
+      <button class="icon-button modal-close" id="loginClose" aria-label="Cerrar">×</button>
+      <p class="eyebrow">ACCESO RESTRINGIDO</p><h2 id="loginTitle">Acceso del creador</h2>
+      <p class="muted">Inicia sesión con la cuenta autorizada.</p>
+      <form id="loginForm">
+        <label>Correo electrónico<input id="loginEmail" type="email" autocomplete="username" required></label>
+        <label>Contraseña<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <button class="primary-button" type="submit">Entrar</button>
+        <p id="loginError" class="error-text" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
